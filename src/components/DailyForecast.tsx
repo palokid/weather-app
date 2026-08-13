@@ -8,11 +8,13 @@ import useRanger from "../hooks/useRanger";
 import DisplayTemp from "./DisplayTemp";
 
 interface DailyForecastProps {
+  currentDay: string;
   data: WeatherData;
   forecastList: WeatherData[];
 }
 
 export default function DailyForecast({
+  currentDay,
   data,
   forecastList,
 }: DailyForecastProps) {
@@ -26,7 +28,9 @@ export default function DailyForecast({
     >
       <div className="flex flex-row justify-start items-center w-1/3 lg:1/4 gap-5 ">
         <div className="flex flex-row justify-start items-center text-white text-xl w-1/2">
-          {getDayShort(data.time)}
+          {getDayShort(data.time) === currentDay
+            ? "Today"
+            : getDayShort(data.time)}
         </div>
         <div className="flex flex-row justify-start items-center w-1/2">
           <WeatherIcon
@@ -44,7 +48,7 @@ export default function DailyForecast({
         />
         <div className="border-3 lg:border-5 border-black rounded-2xl relative w-5/8 lg:w-11/13">
           <hr
-            className="absolute border-3 lg:border-5 border-blue-400 -translate-x-1 -translate-y-1/2 rounded-2xl"
+            className="absolute border-3 lg:border-5 border-blue-400 -translate-x-1 -translate-y-1/2 rounded-2xl animate-scale"
             style={{
               width: getLineWidth(),
             }}

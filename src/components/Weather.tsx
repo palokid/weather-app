@@ -1,5 +1,6 @@
 import CurrentWeather from "./CurrentWeather";
 import HourlyForecast from "./HourlyForecast";
+import getDayShort from "../functions/getDayShort";
 import CityWeather from "./CityWeather";
 import DailyForecast from "./DailyForecast";
 import type { WeatherData } from "../types/weather";
@@ -18,7 +19,7 @@ export default function Weather({
   citiesForecastData,
 }: WeatherProps) {
   return (
-    <>
+    <div className="flex flex-col justify-center items-stretch gap-10 animate-fade-in">
       <div className="flex lg:flex-row flex-col justify-start items-stretch gap-15 w-full flex-1">
         <div className="w-full md:w-full lg:w-1/4">
           <CurrentWeather data={currentWeatherData} />
@@ -37,14 +38,19 @@ export default function Weather({
           <span className="text-white text-xl select-none">
             Other large cities
           </span>
-          {citiesForecastData.map((data) => (
-            <CityWeather data={data} key={data.id} />
-          ))}
+          {citiesForecastData
+            .filter(
+              (city) => city.location.city != currentWeatherData.location.city,
+            )
+            .map((data) => (
+              <CityWeather data={data} key={data.id} />
+            ))}
         </div>
         <div className="flex flex-col justify-center h-full lg:w-3/4 gap-4 flex-1 items-stretch">
           <span className="text-white text-xl select-none">5-day forecast</span>
           {dailyForecastData.map((data) => (
             <DailyForecast
+              currentDay={getDayShort(currentWeatherData.time)}
               data={data}
               key={data.id}
               forecastList={dailyForecastData}
@@ -52,6 +58,6 @@ export default function Weather({
           ))}
         </div>
       </div>
-    </>
+    </div>
   );
 }

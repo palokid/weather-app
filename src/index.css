@@ -2,6 +2,7 @@
 
 :root {
   --time: 300ms;
+  --error-time: 3000ms;
 }
 
 * {
@@ -33,6 +34,14 @@
   animation: fade-out forwards ease-in var(--time);
 }
 
+.animate-scale {
+  animation: scale forwards ease-out var(--time);
+}
+
+.animate-error {
+  animation: error forwards ease-in-out var(--error-time);
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -47,6 +56,32 @@
     opacity: 1;
   }
   to {
+    opacity: 0;
+  }
+}
+
+@keyframes scale {
+  from {
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  to {
+    transform-origin: left;
+    transform: scaleX(1) translateX(0%);
+  }
+}
+
+@keyframes error {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
     opacity: 0;
   }
 }
