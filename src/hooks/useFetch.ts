@@ -4,7 +4,7 @@ import type { ForecastResponse } from "../types/weather";
 export default function useFetch(citiesURLs: string[]) {
   const [isLoading, setIsLoading] = useState(true);
   const [result, setResult] = useState<ForecastResponse[] | null>(null);
-  const [error, setError] = useState<string>(null);
+  const [error, setError] = useState<string>("");
 
   useEffect(() => {
     const fetchData = async () => {

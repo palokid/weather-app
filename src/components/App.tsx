@@ -29,7 +29,7 @@ function App() {
             updateTemp={(value: TemperatureUnit) => setUnit(value)}
           />
           {error ? (
-            <ErrorWidget error={error} closeWidget={() => setError(null)} />
+            <ErrorWidget error={error} closeWidget={() => setError("")} />
           ) : isLoading ? (
             <LoadingWidget />
           ) : data ? (

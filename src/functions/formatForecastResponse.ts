@@ -1,7 +1,6 @@
 import { WEATHER_PRECEDENCE } from "../data/data";
 import type {
   ForecastResponse,
-  Weather,
   WeatherData,
   WeatherDataResponse,
 } from "../types/weather";
@@ -116,9 +115,7 @@ function formatCitiesForecastData(dataList: ForecastResponse[]) {
   return cities;
 }
 
-export default function formatForecastResponse(
-  data: ForecastResponse[],
-): Weather {
+export default function formatForecastResponse(data: ForecastResponse[]) {
   if (data) {
     const userCity = data[0] ? data[0] : data[1];
     const weatherList = formatWeatherResponseList(

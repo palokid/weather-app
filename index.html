@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta
+      name="description"
+      content="Check real-time weather forecasts, hourly updates, and 5-day weather trends for major cities worldwide with an intuitive dashboard."
+    />
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,10 +12,10 @@
   </head>
   <body class="relative min-h-screen">
     <div
-      class="absolute h-full w-full bg-black/70 z-2 bg-repeat bg-scroll backdrop-blur-xs"
+      class="absolute h-full w-full bg-black/80 z-2 bg-repeat bg-scroll backdrop-blur-md"
     ></div>
     <div
-      class="absolute h-full w-full bg-[url(./src/assets/world-map-image.jpeg)] bg-repeat bg-fixed z-1"
+      class="absolute h-full w-full bg-[url(./public/bg-wallpaper.jpeg)] bg-cover bg-fixed z-1"
     ></div>
     <div id="root" class="relative min-h-screen w-full z-3"></div>
     <script type="module" src="/src/main.tsx"></script>
